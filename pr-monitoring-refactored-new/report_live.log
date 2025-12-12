@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/presentation/cli.py", line 16, in <module>
+    from ..infrastructure.di.container import configure_dependencies, cleanup_dependencies
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/infrastructure/di/container.py", line 19, in <module>
+    from ..github.github_provider import GitHubPRProvider
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/infrastructure/github/github_provider.py", line 197
+    logger.infoage_info.get("hasNextPage"):
+                                          ^
+SyntaxError: invalid syntax

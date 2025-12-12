@@ -1,0 +1,30 @@
+2025-12-12 15:56:15 [INFO] __main__: Starting PR analysis: 2025-12-12 to 2025-12-12
+2025-12-12 15:56:15 [DEBUG] httpcore.connection: connect_tcp.started host='localhost' port=8080 local_address=None timeout=30.0 socket_options=None
+2025-12-12 15:56:16 [DEBUG] httpcore.connection: connect_tcp.complete return_value=<httpcore._backends.sync.SyncStream object at 0x7a69e43b5ee0>
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: send_request_headers.started request=<Request [b'POST']>
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: send_request_headers.complete
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: send_request_body.started request=<Request [b'POST']>
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: send_request_body.complete
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: receive_response_headers.started request=<Request [b'POST']>
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: receive_response_headers.complete return_value=(b'HTTP/1.1', 400, b'Bad Request', [(b'content-type', b'text/plain'), (b'server-timing', b'query_total;dur=900.575\xc2\xb5s,'), (b'content-encoding', b'gzip'), (b'access-control-allow-origin', b'*'), (b'vary', b'origin'), (b'vary', b'access-control-request-method'), (b'vary', b'access-control-request-headers'), (b'transfer-encoding', b'chunked'), (b'date', b'Fri, 12 Dec 2025 20:56:16 GMT')])
+2025-12-12 15:56:16 [INFO] httpx: HTTP Request: POST http://localhost:8080/v2/pipeline "HTTP/1.1 400 Bad Request"
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: receive_response_body.started request=<Request [b'POST']>
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: receive_response_body.complete
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: response_closed.started
+2025-12-12 15:56:16 [DEBUG] httpcore.http11: response_closed.complete
+2025-12-12 15:56:16 [ERROR] src.pr_monitoring_refactored.infrastructure.cache.libsql_repository: Failed to initialize schema: LibSQL error: 400 - Cannot deserialize client message from JSON: missing field `requests` at line 1 column 1150
+2025-12-12 15:56:16 [ERROR] __main__: Fatal error: LibSQL error: 400 - Cannot deserialize client message from JSON: missing field `requests` at line 1 column 1150
+Traceback (most recent call last):
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/presentation/cli.py", line 109, in main
+    configure_dependencies()
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/infrastructure/di/container.py", line 66, in configure_dependencies
+    _cache_repository = LibSQLCacheRepository(
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/infrastructure/cache/libsql_repository.py", line 35, in __init__
+    self._initialize_schema()
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/infrastructure/cache/libsql_repository.py", line 72, in _initialize_schema
+    self._execute_sql(schema_sql)
+  File "/home/camila_luque/personal/workflows-main/packages/github-pr-report/pr-monitoring-refactored/src/pr_monitoring_refactored/infrastructure/cache/libsql_repository.py", line 95, in _execute_sql
+    raise Exception(f"LibSQL error: {response.status_code} - {response.text}")
+Exception: LibSQL error: 400 - Cannot deserialize client message from JSON: missing field `requests` at line 1 column 1150
+2025-12-12 15:56:16 [INFO] src.pr_monitoring_refactored.infrastructure.di.container: Dependencies cleaned up
